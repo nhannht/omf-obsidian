@@ -1,23 +1,31 @@
-# omf-obsidian
+# obsidian.fish
 
-[Oh My Fish](https://github.com/oh-my-fish/oh-my-fish) plugin providing fish shell completions for [Obsidian CLI](https://obsidian.md/help/cli).
+Fish shell completions for [Obsidian CLI](https://obsidian.md/help/cli). Works with [Fisher](https://github.com/jorgebucaran/fisher), [Oh My Fish](https://github.com/oh-my-fish/oh-my-fish), or manual install.
 
 ## Requirements
 
 - [Obsidian](https://obsidian.md/) 1.12+ with CLI enabled
 - [Fish shell](https://fishshell.com/) 3.0+
-- [Oh My Fish](https://github.com/oh-my-fish/oh-my-fish)
 
 ## Install
 
+### Fisher
+
 ```fish
-omf install https://github.com/nhannht/omf-obsidian
+fisher install nhannht/obsidian.fish
 ```
 
-Or add to your `bundle` file:
+### Oh My Fish
 
+```fish
+omf install https://github.com/nhannht/obsidian.fish
 ```
-package nhannht/omf-obsidian
+
+### Manual
+
+```fish
+curl -sL https://raw.githubusercontent.com/nhannht/obsidian.fish/master/completions/obsidian.fish \
+    -o ~/.config/fish/completions/obsidian.fish
 ```
 
 ## What you get
