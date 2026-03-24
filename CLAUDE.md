@@ -30,6 +30,7 @@ complete -C 'obsidian '
 ## Testing
 
 ```bash
+bash tests/review.sh     # full code review (linters + tests + coverage)
 bats tests/              # run all tests
 bats tests/helpers.bats  # run a single test file
 bash tests/coverage.sh   # completion coverage report

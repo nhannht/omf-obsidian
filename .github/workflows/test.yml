@@ -21,8 +21,5 @@ jobs:
       - name: Install bats
         run: sudo apt-get install -y bats
 
-      - name: Run tests
-        run: bats tests/
-
-      - name: Run completion coverage
-        run: bash tests/coverage.sh
+      - name: Run code review
+        run: bash tests/review.sh

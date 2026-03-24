@@ -9,7 +9,7 @@ function __obsidian_no_subcommand
     set -l cmd (commandline -opc)
     for c in $cmd[2..]
         switch $c
-            case 'vault=*' '--copy'
+            case 'vault=*' --copy
                 continue
             case '*'
                 return 1
@@ -22,7 +22,7 @@ function __obsidian_using_subcommand
     set -l cmd (commandline -opc)
     for c in $cmd[2..]
         switch $c
-            case 'vault=*' '--copy'
+            case 'vault=*' --copy
                 continue
             case $argv[1]
                 return 0
@@ -76,10 +76,10 @@ complete -c obsidian -n __obsidian_no_subcommand -a 'base:query' -d 'Query a bas
 complete -c obsidian -n '__obsidian_using_subcommand base:query' -a 'file=' -d 'Base file name'
 complete -c obsidian -n '__obsidian_using_subcommand base:query' -a 'path=' -d 'Base file path'
 complete -c obsidian -n '__obsidian_using_subcommand base:query' -a 'view=' -d 'View name'
-complete -c obsidian -n '__obsidian_using_subcommand base:query' -a 'format=json' -d 'JSON'
-complete -c obsidian -n '__obsidian_using_subcommand base:query' -a 'format=csv' -d 'CSV'
-complete -c obsidian -n '__obsidian_using_subcommand base:query' -a 'format=tsv' -d 'TSV'
-complete -c obsidian -n '__obsidian_using_subcommand base:query' -a 'format=md' -d 'Markdown'
+complete -c obsidian -n '__obsidian_using_subcommand base:query' -a 'format=json' -d JSON
+complete -c obsidian -n '__obsidian_using_subcommand base:query' -a 'format=csv' -d CSV
+complete -c obsidian -n '__obsidian_using_subcommand base:query' -a 'format=tsv' -d TSV
+complete -c obsidian -n '__obsidian_using_subcommand base:query' -a 'format=md' -d Markdown
 complete -c obsidian -n '__obsidian_using_subcommand base:query' -a 'format=paths' -d 'File paths'
 
 # base:views / bases
@@ -99,9 +99,9 @@ complete -c obsidian -n '__obsidian_using_subcommand bookmark' -a 'title=' -d 'B
 complete -c obsidian -n __obsidian_no_subcommand -a bookmarks -d 'List bookmarks'
 complete -c obsidian -n '__obsidian_using_subcommand bookmarks' -a total -d 'Return bookmark count'
 complete -c obsidian -n '__obsidian_using_subcommand bookmarks' -a verbose -d 'Include bookmark types'
-complete -c obsidian -n '__obsidian_using_subcommand bookmarks' -a 'format=json' -d 'JSON'
-complete -c obsidian -n '__obsidian_using_subcommand bookmarks' -a 'format=tsv' -d 'TSV'
-complete -c obsidian -n '__obsidian_using_subcommand bookmarks' -a 'format=csv' -d 'CSV'
+complete -c obsidian -n '__obsidian_using_subcommand bookmarks' -a 'format=json' -d JSON
+complete -c obsidian -n '__obsidian_using_subcommand bookmarks' -a 'format=tsv' -d TSV
+complete -c obsidian -n '__obsidian_using_subcommand bookmarks' -a 'format=csv' -d CSV
 
 # command / commands
 complete -c obsidian -n __obsidian_no_subcommand -a command -d 'Execute an Obsidian command'
@@ -130,9 +130,9 @@ complete -c obsidian -n __obsidian_no_subcommand -a 'daily:append' -d 'Append to
 complete -c obsidian -n '__obsidian_using_subcommand daily:append' -a 'content=' -d 'Content (required)'
 complete -c obsidian -n '__obsidian_using_subcommand daily:append' -a inline -d 'Without newline'
 complete -c obsidian -n '__obsidian_using_subcommand daily:append' -a open -d 'Open after'
-complete -c obsidian -n '__obsidian_using_subcommand daily:append' -a 'paneType=tab' -d 'Tab'
-complete -c obsidian -n '__obsidian_using_subcommand daily:append' -a 'paneType=split' -d 'Split'
-complete -c obsidian -n '__obsidian_using_subcommand daily:append' -a 'paneType=window' -d 'Window'
+complete -c obsidian -n '__obsidian_using_subcommand daily:append' -a 'paneType=tab' -d Tab
+complete -c obsidian -n '__obsidian_using_subcommand daily:append' -a 'paneType=split' -d Split
+complete -c obsidian -n '__obsidian_using_subcommand daily:append' -a 'paneType=window' -d Window
 
 # daily:path / daily:prepend / daily:read
 complete -c obsidian -n __obsidian_no_subcommand -a 'daily:path' -d 'Get daily note path'
@@ -140,9 +140,9 @@ complete -c obsidian -n __obsidian_no_subcommand -a 'daily:prepend' -d 'Prepend 
 complete -c obsidian -n '__obsidian_using_subcommand daily:prepend' -a 'content=' -d 'Content (required)'
 complete -c obsidian -n '__obsidian_using_subcommand daily:prepend' -a inline -d 'Without newline'
 complete -c obsidian -n '__obsidian_using_subcommand daily:prepend' -a open -d 'Open after'
-complete -c obsidian -n '__obsidian_using_subcommand daily:prepend' -a 'paneType=tab' -d 'Tab'
-complete -c obsidian -n '__obsidian_using_subcommand daily:prepend' -a 'paneType=split' -d 'Split'
-complete -c obsidian -n '__obsidian_using_subcommand daily:prepend' -a 'paneType=window' -d 'Window'
+complete -c obsidian -n '__obsidian_using_subcommand daily:prepend' -a 'paneType=tab' -d Tab
+complete -c obsidian -n '__obsidian_using_subcommand daily:prepend' -a 'paneType=split' -d Split
+complete -c obsidian -n '__obsidian_using_subcommand daily:prepend' -a 'paneType=window' -d Window
 complete -c obsidian -n __obsidian_no_subcommand -a 'daily:read' -d 'Read daily note'
 
 # deadends
@@ -179,7 +179,7 @@ complete -c obsidian -n __obsidian_no_subcommand -a folder -d 'Show folder info'
 complete -c obsidian -n '__obsidian_using_subcommand folder' -a 'path=' -d 'Folder path (required)'
 complete -c obsidian -n '__obsidian_using_subcommand folder' -a 'info=files' -d 'File count'
 complete -c obsidian -n '__obsidian_using_subcommand folder' -a 'info=folders' -d 'Folder count'
-complete -c obsidian -n '__obsidian_using_subcommand folder' -a 'info=size' -d 'Size'
+complete -c obsidian -n '__obsidian_using_subcommand folder' -a 'info=size' -d Size
 complete -c obsidian -n __obsidian_no_subcommand -a folders -d 'List folders'
 complete -c obsidian -n '__obsidian_using_subcommand folders' -a 'folder=' -d 'Parent folder'
 complete -c obsidian -n '__obsidian_using_subcommand folders' -a total -d 'Return count'
@@ -212,9 +212,9 @@ complete -c obsidian -n __obsidian_no_subcommand -a hotkeys -d 'List hotkeys'
 complete -c obsidian -n '__obsidian_using_subcommand hotkeys' -a total -d 'Return count'
 complete -c obsidian -n '__obsidian_using_subcommand hotkeys' -a verbose -d 'Show custom/default'
 complete -c obsidian -n '__obsidian_using_subcommand hotkeys' -a all -d 'Include unbound commands'
-complete -c obsidian -n '__obsidian_using_subcommand hotkeys' -a 'format=json' -d 'JSON'
-complete -c obsidian -n '__obsidian_using_subcommand hotkeys' -a 'format=tsv' -d 'TSV'
-complete -c obsidian -n '__obsidian_using_subcommand hotkeys' -a 'format=csv' -d 'CSV'
+complete -c obsidian -n '__obsidian_using_subcommand hotkeys' -a 'format=json' -d JSON
+complete -c obsidian -n '__obsidian_using_subcommand hotkeys' -a 'format=tsv' -d TSV
+complete -c obsidian -n '__obsidian_using_subcommand hotkeys' -a 'format=csv' -d CSV
 
 # links
 complete -c obsidian -n __obsidian_no_subcommand -a links -d 'List outgoing links'
@@ -243,9 +243,9 @@ complete -c obsidian -n '__obsidian_using_subcommand orphans' -a all -d 'Include
 complete -c obsidian -n __obsidian_no_subcommand -a outline -d 'Show headings'
 complete -c obsidian -n '__obsidian_using_subcommand outline' -a 'file=' -d 'File name'
 complete -c obsidian -n '__obsidian_using_subcommand outline' -a 'path=' -d 'File path'
-complete -c obsidian -n '__obsidian_using_subcommand outline' -a 'format=tree' -d 'Tree'
-complete -c obsidian -n '__obsidian_using_subcommand outline' -a 'format=md' -d 'Markdown'
-complete -c obsidian -n '__obsidian_using_subcommand outline' -a 'format=json' -d 'JSON'
+complete -c obsidian -n '__obsidian_using_subcommand outline' -a 'format=tree' -d Tree
+complete -c obsidian -n '__obsidian_using_subcommand outline' -a 'format=md' -d Markdown
+complete -c obsidian -n '__obsidian_using_subcommand outline' -a 'format=json' -d JSON
 complete -c obsidian -n '__obsidian_using_subcommand outline' -a total -d 'Return count'
 
 # plugin
@@ -254,11 +254,11 @@ complete -c obsidian -n '__obsidian_using_subcommand plugin' -a 'id=' -d 'Plugin
 complete -c obsidian -n __obsidian_no_subcommand -a 'plugin:disable' -d 'Disable a plugin'
 complete -c obsidian -n '__obsidian_using_subcommand plugin:disable' -a 'id=' -d 'Plugin ID (required)'
 complete -c obsidian -n '__obsidian_using_subcommand plugin:disable' -a 'filter=core' -d 'Core plugins'
-complete -c obsidian -n '__obsidian_using_subcommand plugin:disable' -a 'filter=community' -d 'Community'
+complete -c obsidian -n '__obsidian_using_subcommand plugin:disable' -a 'filter=community' -d Community
 complete -c obsidian -n __obsidian_no_subcommand -a 'plugin:enable' -d 'Enable a plugin'
 complete -c obsidian -n '__obsidian_using_subcommand plugin:enable' -a 'id=' -d 'Plugin ID (required)'
 complete -c obsidian -n '__obsidian_using_subcommand plugin:enable' -a 'filter=core' -d 'Core plugins'
-complete -c obsidian -n '__obsidian_using_subcommand plugin:enable' -a 'filter=community' -d 'Community'
+complete -c obsidian -n '__obsidian_using_subcommand plugin:enable' -a 'filter=community' -d Community
 complete -c obsidian -n __obsidian_no_subcommand -a 'plugin:install' -d 'Install community plugin'
 complete -c obsidian -n '__obsidian_using_subcommand plugin:install' -a 'id=' -d 'Plugin ID (required)'
 complete -c obsidian -n '__obsidian_using_subcommand plugin:install' -a enable -d 'Enable after install'
@@ -270,21 +270,21 @@ complete -c obsidian -n '__obsidian_using_subcommand plugin:uninstall' -a 'id=' 
 # plugins
 complete -c obsidian -n __obsidian_no_subcommand -a plugins -d 'List installed plugins'
 complete -c obsidian -n '__obsidian_using_subcommand plugins' -a 'filter=core' -d 'Core plugins'
-complete -c obsidian -n '__obsidian_using_subcommand plugins' -a 'filter=community' -d 'Community'
+complete -c obsidian -n '__obsidian_using_subcommand plugins' -a 'filter=community' -d Community
 complete -c obsidian -n '__obsidian_using_subcommand plugins' -a versions -d 'Include versions'
-complete -c obsidian -n '__obsidian_using_subcommand plugins' -a 'format=json' -d 'JSON'
-complete -c obsidian -n '__obsidian_using_subcommand plugins' -a 'format=tsv' -d 'TSV'
-complete -c obsidian -n '__obsidian_using_subcommand plugins' -a 'format=csv' -d 'CSV'
+complete -c obsidian -n '__obsidian_using_subcommand plugins' -a 'format=json' -d JSON
+complete -c obsidian -n '__obsidian_using_subcommand plugins' -a 'format=tsv' -d TSV
+complete -c obsidian -n '__obsidian_using_subcommand plugins' -a 'format=csv' -d CSV
 complete -c obsidian -n __obsidian_no_subcommand -a 'plugins:enabled' -d 'List enabled plugins'
-complete -c obsidian -n '__obsidian_using_subcommand plugins:enabled' -a 'filter=core' -d 'Core'
-complete -c obsidian -n '__obsidian_using_subcommand plugins:enabled' -a 'filter=community' -d 'Community'
+complete -c obsidian -n '__obsidian_using_subcommand plugins:enabled' -a 'filter=core' -d Core
+complete -c obsidian -n '__obsidian_using_subcommand plugins:enabled' -a 'filter=community' -d Community
 complete -c obsidian -n '__obsidian_using_subcommand plugins:enabled' -a versions -d 'Include versions'
-complete -c obsidian -n '__obsidian_using_subcommand plugins:enabled' -a 'format=json' -d 'JSON'
-complete -c obsidian -n '__obsidian_using_subcommand plugins:enabled' -a 'format=tsv' -d 'TSV'
-complete -c obsidian -n '__obsidian_using_subcommand plugins:enabled' -a 'format=csv' -d 'CSV'
+complete -c obsidian -n '__obsidian_using_subcommand plugins:enabled' -a 'format=json' -d JSON
+complete -c obsidian -n '__obsidian_using_subcommand plugins:enabled' -a 'format=tsv' -d TSV
+complete -c obsidian -n '__obsidian_using_subcommand plugins:enabled' -a 'format=csv' -d CSV
 complete -c obsidian -n __obsidian_no_subcommand -a 'plugins:restrict' -d 'Toggle restricted mode'
-complete -c obsidian -n '__obsidian_using_subcommand plugins:restrict' -a on -d 'Enable'
-complete -c obsidian -n '__obsidian_using_subcommand plugins:restrict' -a off -d 'Disable'
+complete -c obsidian -n '__obsidian_using_subcommand plugins:restrict' -a on -d Enable
+complete -c obsidian -n '__obsidian_using_subcommand plugins:restrict' -a off -d Disable
 
 # prepend
 complete -c obsidian -n __obsidian_no_subcommand -a prepend -d 'Prepend content to file'
@@ -302,9 +302,9 @@ complete -c obsidian -n '__obsidian_using_subcommand properties' -a total -d 'Re
 complete -c obsidian -n '__obsidian_using_subcommand properties' -a 'sort=count' -d 'Sort by count'
 complete -c obsidian -n '__obsidian_using_subcommand properties' -a counts -d 'Include counts'
 complete -c obsidian -n '__obsidian_using_subcommand properties' -a active -d 'Active file'
-complete -c obsidian -n '__obsidian_using_subcommand properties' -a 'format=yaml' -d 'YAML'
-complete -c obsidian -n '__obsidian_using_subcommand properties' -a 'format=json' -d 'JSON'
-complete -c obsidian -n '__obsidian_using_subcommand properties' -a 'format=tsv' -d 'TSV'
+complete -c obsidian -n '__obsidian_using_subcommand properties' -a 'format=yaml' -d YAML
+complete -c obsidian -n '__obsidian_using_subcommand properties' -a 'format=json' -d JSON
+complete -c obsidian -n '__obsidian_using_subcommand properties' -a 'format=tsv' -d TSV
 complete -c obsidian -n __obsidian_no_subcommand -a 'property:read' -d 'Read property value'
 complete -c obsidian -n '__obsidian_using_subcommand property:read' -a 'name=' -d 'Property (required)'
 complete -c obsidian -n '__obsidian_using_subcommand property:read' -a 'file=' -d 'File name'
@@ -316,12 +316,12 @@ complete -c obsidian -n '__obsidian_using_subcommand property:remove' -a 'path='
 complete -c obsidian -n __obsidian_no_subcommand -a 'property:set' -d 'Set property'
 complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'name=' -d 'Property (required)'
 complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'value=' -d 'Value (required)'
-complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'type=text' -d 'Text'
-complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'type=list' -d 'List'
-complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'type=number' -d 'Number'
-complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'type=checkbox' -d 'Checkbox'
-complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'type=date' -d 'Date'
-complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'type=datetime' -d 'Datetime'
+complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'type=text' -d Text
+complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'type=list' -d List
+complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'type=number' -d Number
+complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'type=checkbox' -d Checkbox
+complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'type=date' -d Date
+complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'type=datetime' -d Datetime
 complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'file=' -d 'File name'
 complete -c obsidian -n '__obsidian_using_subcommand property:set' -a 'path=' -d 'File path'
 
@@ -330,20 +330,20 @@ complete -c obsidian -n __obsidian_no_subcommand -a 'publish:site' -d 'Show publ
 complete -c obsidian -n __obsidian_no_subcommand -a 'publish:list' -d 'List published files'
 complete -c obsidian -n '__obsidian_using_subcommand publish:list' -a total -d 'Return count'
 complete -c obsidian -n __obsidian_no_subcommand -a 'publish:status' -d 'List publish changes'
-complete -c obsidian -n '__obsidian_using_subcommand publish:status' -a total -d 'Count'
+complete -c obsidian -n '__obsidian_using_subcommand publish:status' -a total -d Count
 complete -c obsidian -n '__obsidian_using_subcommand publish:status' -a new -d 'New files'
-complete -c obsidian -n '__obsidian_using_subcommand publish:status' -a changed -d 'Changed'
-complete -c obsidian -n '__obsidian_using_subcommand publish:status' -a deleted -d 'Deleted'
+complete -c obsidian -n '__obsidian_using_subcommand publish:status' -a changed -d Changed
+complete -c obsidian -n '__obsidian_using_subcommand publish:status' -a deleted -d Deleted
 complete -c obsidian -n __obsidian_no_subcommand -a 'publish:add' -d 'Publish file'
-complete -c obsidian -n '__obsidian_using_subcommand publish:add' -a 'file=' -d 'File'
-complete -c obsidian -n '__obsidian_using_subcommand publish:add' -a 'path=' -d 'Path'
+complete -c obsidian -n '__obsidian_using_subcommand publish:add' -a 'file=' -d File
+complete -c obsidian -n '__obsidian_using_subcommand publish:add' -a 'path=' -d Path
 complete -c obsidian -n '__obsidian_using_subcommand publish:add' -a changed -d 'Publish changed'
 complete -c obsidian -n __obsidian_no_subcommand -a 'publish:remove' -d 'Unpublish file'
-complete -c obsidian -n '__obsidian_using_subcommand publish:remove' -a 'file=' -d 'File'
-complete -c obsidian -n '__obsidian_using_subcommand publish:remove' -a 'path=' -d 'Path'
+complete -c obsidian -n '__obsidian_using_subcommand publish:remove' -a 'file=' -d File
+complete -c obsidian -n '__obsidian_using_subcommand publish:remove' -a 'path=' -d Path
 complete -c obsidian -n __obsidian_no_subcommand -a 'publish:open' -d 'Open on published site'
-complete -c obsidian -n '__obsidian_using_subcommand publish:open' -a 'file=' -d 'File'
-complete -c obsidian -n '__obsidian_using_subcommand publish:open' -a 'path=' -d 'Path'
+complete -c obsidian -n '__obsidian_using_subcommand publish:open' -a 'file=' -d File
+complete -c obsidian -n '__obsidian_using_subcommand publish:open' -a 'path=' -d Path
 
 # random
 complete -c obsidian -n __obsidian_no_subcommand -a random -d 'Open random note'
@@ -376,17 +376,17 @@ complete -c obsidian -n '__obsidian_using_subcommand search' -a 'path=' -d 'Limi
 complete -c obsidian -n '__obsidian_using_subcommand search' -a 'limit=' -d 'Max files'
 complete -c obsidian -n '__obsidian_using_subcommand search' -a total -d 'Return count'
 complete -c obsidian -n '__obsidian_using_subcommand search' -a case -d 'Case sensitive'
-complete -c obsidian -n '__obsidian_using_subcommand search' -a 'format=text' -d 'Text'
-complete -c obsidian -n '__obsidian_using_subcommand search' -a 'format=json' -d 'JSON'
+complete -c obsidian -n '__obsidian_using_subcommand search' -a 'format=text' -d Text
+complete -c obsidian -n '__obsidian_using_subcommand search' -a 'format=json' -d JSON
 complete -c obsidian -n __obsidian_no_subcommand -a 'search:context' -d 'Search with line context'
 complete -c obsidian -n '__obsidian_using_subcommand search:context' -a 'query=' -d 'Query (required)'
 complete -c obsidian -n '__obsidian_using_subcommand search:context' -a 'path=' -d 'Limit to folder'
 complete -c obsidian -n '__obsidian_using_subcommand search:context' -a 'limit=' -d 'Max files'
 complete -c obsidian -n '__obsidian_using_subcommand search:context' -a case -d 'Case sensitive'
-complete -c obsidian -n '__obsidian_using_subcommand search:context' -a 'format=text' -d 'Text'
-complete -c obsidian -n '__obsidian_using_subcommand search:context' -a 'format=json' -d 'JSON'
+complete -c obsidian -n '__obsidian_using_subcommand search:context' -a 'format=text' -d Text
+complete -c obsidian -n '__obsidian_using_subcommand search:context' -a 'format=json' -d JSON
 complete -c obsidian -n __obsidian_no_subcommand -a 'search:open' -d 'Open search view'
-complete -c obsidian -n '__obsidian_using_subcommand search:open' -a 'query=' -d 'Query'
+complete -c obsidian -n '__obsidian_using_subcommand search:open' -a 'query=' -d Query
 
 # snippets
 complete -c obsidian -n __obsidian_no_subcommand -a snippets -d 'List CSS snippets'
@@ -435,9 +435,9 @@ complete -c obsidian -n '__obsidian_using_subcommand tags' -a total -d 'Return c
 complete -c obsidian -n '__obsidian_using_subcommand tags' -a counts -d 'Include counts'
 complete -c obsidian -n '__obsidian_using_subcommand tags' -a 'sort=count' -d 'Sort by count'
 complete -c obsidian -n '__obsidian_using_subcommand tags' -a active -d 'Active file'
-complete -c obsidian -n '__obsidian_using_subcommand tags' -a 'format=json' -d 'JSON'
-complete -c obsidian -n '__obsidian_using_subcommand tags' -a 'format=tsv' -d 'TSV'
-complete -c obsidian -n '__obsidian_using_subcommand tags' -a 'format=csv' -d 'CSV'
+complete -c obsidian -n '__obsidian_using_subcommand tags' -a 'format=json' -d JSON
+complete -c obsidian -n '__obsidian_using_subcommand tags' -a 'format=tsv' -d TSV
+complete -c obsidian -n '__obsidian_using_subcommand tags' -a 'format=csv' -d CSV
 complete -c obsidian -n __obsidian_no_subcommand -a tag -d 'Get tag info'
 complete -c obsidian -n '__obsidian_using_subcommand tag' -a 'name=' -d 'Tag name (required)'
 complete -c obsidian -n '__obsidian_using_subcommand tag' -a total -d 'Return count'
@@ -454,9 +454,9 @@ complete -c obsidian -n '__obsidian_using_subcommand tasks' -a todo -d 'Show inc
 complete -c obsidian -n '__obsidian_using_subcommand tasks' -a verbose -d 'Group by file'
 complete -c obsidian -n '__obsidian_using_subcommand tasks' -a active -d 'Active file'
 complete -c obsidian -n '__obsidian_using_subcommand tasks' -a daily -d 'Daily note'
-complete -c obsidian -n '__obsidian_using_subcommand tasks' -a 'format=json' -d 'JSON'
-complete -c obsidian -n '__obsidian_using_subcommand tasks' -a 'format=tsv' -d 'TSV'
-complete -c obsidian -n '__obsidian_using_subcommand tasks' -a 'format=csv' -d 'CSV'
+complete -c obsidian -n '__obsidian_using_subcommand tasks' -a 'format=json' -d JSON
+complete -c obsidian -n '__obsidian_using_subcommand tasks' -a 'format=tsv' -d TSV
+complete -c obsidian -n '__obsidian_using_subcommand tasks' -a 'format=csv' -d CSV
 complete -c obsidian -n __obsidian_no_subcommand -a task -d 'Show/update task'
 complete -c obsidian -n '__obsidian_using_subcommand task' -a 'ref=' -d 'Task ref (path:line)'
 complete -c obsidian -n '__obsidian_using_subcommand task' -a 'file=' -d 'File name'
@@ -494,10 +494,10 @@ complete -c obsidian -n '__obsidian_using_subcommand theme:uninstall' -a 'name='
 # unique
 complete -c obsidian -n __obsidian_no_subcommand -a unique -d 'Create unique note'
 complete -c obsidian -n '__obsidian_using_subcommand unique' -a 'name=' -d 'Note name'
-complete -c obsidian -n '__obsidian_using_subcommand unique' -a 'content=' -d 'Content'
-complete -c obsidian -n '__obsidian_using_subcommand unique' -a 'paneType=tab' -d 'Tab'
-complete -c obsidian -n '__obsidian_using_subcommand unique' -a 'paneType=split' -d 'Split'
-complete -c obsidian -n '__obsidian_using_subcommand unique' -a 'paneType=window' -d 'Window'
+complete -c obsidian -n '__obsidian_using_subcommand unique' -a 'content=' -d Content
+complete -c obsidian -n '__obsidian_using_subcommand unique' -a 'paneType=tab' -d Tab
+complete -c obsidian -n '__obsidian_using_subcommand unique' -a 'paneType=split' -d Split
+complete -c obsidian -n '__obsidian_using_subcommand unique' -a 'paneType=window' -d Window
 complete -c obsidian -n '__obsidian_using_subcommand unique' -a open -d 'Open after'
 
 # unresolved
@@ -505,9 +505,9 @@ complete -c obsidian -n __obsidian_no_subcommand -a unresolved -d 'Unresolved li
 complete -c obsidian -n '__obsidian_using_subcommand unresolved' -a total -d 'Return count'
 complete -c obsidian -n '__obsidian_using_subcommand unresolved' -a counts -d 'Include counts'
 complete -c obsidian -n '__obsidian_using_subcommand unresolved' -a verbose -d 'Include sources'
-complete -c obsidian -n '__obsidian_using_subcommand unresolved' -a 'format=json' -d 'JSON'
-complete -c obsidian -n '__obsidian_using_subcommand unresolved' -a 'format=tsv' -d 'TSV'
-complete -c obsidian -n '__obsidian_using_subcommand unresolved' -a 'format=csv' -d 'CSV'
+complete -c obsidian -n '__obsidian_using_subcommand unresolved' -a 'format=json' -d JSON
+complete -c obsidian -n '__obsidian_using_subcommand unresolved' -a 'format=tsv' -d TSV
+complete -c obsidian -n '__obsidian_using_subcommand unresolved' -a 'format=csv' -d CSV
 
 # vault / vaults
 complete -c obsidian -n __obsidian_no_subcommand -a vault -d 'Show vault info'
@@ -558,25 +558,25 @@ complete -c obsidian -n '__obsidian_using_subcommand dev:cdp' -a 'params=' -d 'J
 complete -c obsidian -n __obsidian_no_subcommand -a 'dev:console' -d 'Show console messages'
 complete -c obsidian -n '__obsidian_using_subcommand dev:console' -a clear -d 'Clear buffer'
 complete -c obsidian -n '__obsidian_using_subcommand dev:console' -a 'limit=' -d 'Max messages'
-complete -c obsidian -n '__obsidian_using_subcommand dev:console' -a 'level=log' -d 'Log'
-complete -c obsidian -n '__obsidian_using_subcommand dev:console' -a 'level=warn' -d 'Warn'
-complete -c obsidian -n '__obsidian_using_subcommand dev:console' -a 'level=error' -d 'Error'
-complete -c obsidian -n '__obsidian_using_subcommand dev:console' -a 'level=info' -d 'Info'
-complete -c obsidian -n '__obsidian_using_subcommand dev:console' -a 'level=debug' -d 'Debug'
+complete -c obsidian -n '__obsidian_using_subcommand dev:console' -a 'level=log' -d Log
+complete -c obsidian -n '__obsidian_using_subcommand dev:console' -a 'level=warn' -d Warn
+complete -c obsidian -n '__obsidian_using_subcommand dev:console' -a 'level=error' -d Error
+complete -c obsidian -n '__obsidian_using_subcommand dev:console' -a 'level=info' -d Info
+complete -c obsidian -n '__obsidian_using_subcommand dev:console' -a 'level=debug' -d Debug
 
 complete -c obsidian -n __obsidian_no_subcommand -a 'dev:css' -d 'Inspect CSS'
 complete -c obsidian -n '__obsidian_using_subcommand dev:css' -a 'selector=' -d 'CSS selector (required)'
 complete -c obsidian -n '__obsidian_using_subcommand dev:css' -a 'prop=' -d 'Property name'
 
 complete -c obsidian -n __obsidian_no_subcommand -a 'dev:debug' -d 'Attach/detach CDP debugger'
-complete -c obsidian -n '__obsidian_using_subcommand dev:debug' -a on -d 'Attach'
-complete -c obsidian -n '__obsidian_using_subcommand dev:debug' -a off -d 'Detach'
+complete -c obsidian -n '__obsidian_using_subcommand dev:debug' -a on -d Attach
+complete -c obsidian -n '__obsidian_using_subcommand dev:debug' -a off -d Detach
 
 complete -c obsidian -n __obsidian_no_subcommand -a 'dev:dom' -d 'Query DOM elements'
 complete -c obsidian -n '__obsidian_using_subcommand dev:dom' -a 'selector=' -d 'CSS selector (required)'
 complete -c obsidian -n '__obsidian_using_subcommand dev:dom' -a total -d 'Element count'
 complete -c obsidian -n '__obsidian_using_subcommand dev:dom' -a text -d 'Text content'
-complete -c obsidian -n '__obsidian_using_subcommand dev:dom' -a inner -d 'innerHTML'
+complete -c obsidian -n '__obsidian_using_subcommand dev:dom' -a inner -d innerHTML
 complete -c obsidian -n '__obsidian_using_subcommand dev:dom' -a all -d 'All matches'
 complete -c obsidian -n '__obsidian_using_subcommand dev:dom' -a 'attr=' -d 'Attribute value'
 complete -c obsidian -n '__obsidian_using_subcommand dev:dom' -a 'css=' -d 'CSS property'
@@ -585,8 +585,8 @@ complete -c obsidian -n __obsidian_no_subcommand -a 'dev:errors' -d 'Show JS err
 complete -c obsidian -n '__obsidian_using_subcommand dev:errors' -a clear -d 'Clear buffer'
 
 complete -c obsidian -n __obsidian_no_subcommand -a 'dev:mobile' -d 'Toggle mobile emulation'
-complete -c obsidian -n '__obsidian_using_subcommand dev:mobile' -a on -d 'Enable'
-complete -c obsidian -n '__obsidian_using_subcommand dev:mobile' -a off -d 'Disable'
+complete -c obsidian -n '__obsidian_using_subcommand dev:mobile' -a on -d Enable
+complete -c obsidian -n '__obsidian_using_subcommand dev:mobile' -a off -d Disable
 
 complete -c obsidian -n __obsidian_no_subcommand -a 'dev:screenshot' -d 'Take screenshot'
 complete -c obsidian -n '__obsidian_using_subcommand dev:screenshot' -a 'path=' -d 'Output file path'
